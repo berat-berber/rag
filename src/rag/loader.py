@@ -1,6 +1,5 @@
-from langchain_community.document_loaders import DirectoryLoader
+from langchain_community.document_loaders import DirectoryLoader, PyPDFLoader
 from langchain_core.documents.base import Document
-from langchain_docling import DoclingLoader
 
 
 def load_docs(corpus_dir_path: str) -> list[Document]:
@@ -9,7 +8,7 @@ def load_docs(corpus_dir_path: str) -> list[Document]:
     loader = DirectoryLoader(
         path=corpus_dir_path,
         glob="**/*.pdf",
-        loader_cls=DoclingLoader # pyright: ignore[reportArgumentType]
+        loader_cls=PyPDFLoader # pyright: ignore[reportArgumentType]
     )
 
     return loader.load()
