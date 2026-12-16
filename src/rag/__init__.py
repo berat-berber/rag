@@ -8,11 +8,13 @@ from langchain_core.output_parsers.string import StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.runnables.passthrough import RunnablePassthrough
 from langchain_text_splitters import RecursiveCharacterTextSplitter
+from langsmith import traceable
 
 from rag.loader import load_docs
 
 load_dotenv()
 
+@traceable(name="rag_chain") #pyright ignore
 def main():
 
     # Load documents
