@@ -8,7 +8,10 @@ authors = [
 ]
 requires-python = ">=3.14"
 dependencies = [
+    "langchain-community>=0.4.2",
     "langchain-nvidia-ai-endpoints>=1.5.0",
+    "langchain[mcp]>=1.7.0",
+    "pymupdf>=2.2",
     "python-dotenv>=1.2.4",
 ]
 
