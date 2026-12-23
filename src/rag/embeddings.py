@@ -17,7 +17,6 @@ def get_or_create_embeddings(chunks: list[Document], db_path: str = "./data/chro
         )
 
     # Otherwise, create the embeddings
-
     return Chroma.from_documents(
         documents=chunks,
         embedding=embedding_model,
