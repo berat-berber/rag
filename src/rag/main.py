@@ -42,7 +42,7 @@ def chat(query: str) -> str:
     weights=[0.5,0.5]
     )
 
-    llm = init_chat_model("openai:gpt-5.4")
+    llm = init_chat_model("qwen3.5:4b", model_provider="ollama", temperature=0.2)
 
     prompt = ChatPromptTemplate.from_template(
     """
